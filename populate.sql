@@ -1,4 +1,4 @@
-CREATE TABLE autores(
+>CREATE TABLE autores(
   id            INTEGER NOT NULL PRIMARY KEY,
   nome          TEXT    NOT NULL,
   nacionalidade TEXT    NOT NULL,

@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "dev": "nodemon server.js",
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --verbose",
+    "lint": "eslint . --ext .ts,.tsx,.js,.jsx",
+    "lint:fix": "eslint . --ext .ts,.tsx,.js,.jsx --fix"
   },
   "keywords": [],
   "author": "",
@@ -19,10 +21,14 @@
   "type": "module",
   "devDependencies": {
     "@jest/globals": "28.1.2",
-    "eslint": "8.16.0",
+    "@typescript-eslint/eslint-plugin": "^8.56.1",
+    "@typescript-eslint/parser": "^8.56.1",
+    "eslint": "^10.0.2",
     "eslint-config-airbnb-base": "15.0.0",
     "eslint-plugin-import": "2.26.0",
+    "eslint-plugin-react": "^7.37.5",
     "jest": "28.1.2",
-    "nodemon": "2.0.16"
+    "nodemon": "2.0.16",
+    "supertest": "6.2.4"
   }
 }
