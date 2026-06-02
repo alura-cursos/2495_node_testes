@@ -23,18 +23,16 @@ class EditorasController {
 
   static cadastrarEditora = async (req, res) => {
     const { body } = req;
-
-    // eslint-disable-next-line eqeqeq
-    if (!Object.keys(body).length == 0) {
-      try {
-        const editora = new Editora(body);
-        const resposta = await editora.salvar(editora);
-        return res.status(201).json({ message: 'editora criada', content: resposta });
-      } catch (err) {
-        return res.status(500).json(err.message);
+    const editora = new Editora(body);
+    try {
+      const resposta = await editora.salvar(editora);
+      if(resposta.json == ""){
+        throw console.error();
+        
       }
-    } else {
-      return res.status(400).json({ message: 'Editora não pode passar valor vazio' });
+      return res.status(201).json({ message: 'editora criada', content: resposta });
+    } catch (err) {
+      return res.status(500).json(err.message);
     }
   };
 
@@ -45,7 +43,7 @@ class EditorasController {
       const editoraAtual = await Editora.pegarPeloId(params.id);
       const novaEditora = new Editora({ ...editoraAtual, ...body });
       const resposta = await novaEditora.salvar(novaEditora);
-      return res.status(204).json({ message: 'editora atualizada', content: resposta });
+      return res.status(200).json({ message: 'editora atualizada', content: resposta });
     } catch (err) {
       return res.status(500).json(err.message);
     }
