@@ -11,7 +11,7 @@ class Editora {
     created_at,
     updated_at,
   }) {
-    this.id = null || id;
+    this.id = id ?? null;
     this.nome = nome;
     this.cidade = cidade;
     this.email = email;
@@ -36,25 +36,25 @@ class Editora {
   }
 
   async atualizar(id) {
-    // o update retorna a quantidade de rows atualizados e não o objeto do registro atualizado
     await db('editoras')
       .where({ id })
       .update({ ...this, updated_at: new Date().toISOString() });
 
-    return db.select('*').from('editoras').where({ id });
+    const resultado = await db
+      .select('*')
+      .from('editoras')
+      .where({ id });
+
+    return new Editora(resultado[0]);
   }
 
   static async excluir(id) {
-    // o del retorna a quantidade de rows deletados
     await db('editoras')
       .where({ id })
       .del();
   }
 
   async salvar() {
-    // verificar se o id existe no banco
-    // se não existir é create
-    // se existir é update
     if (this.id) {
       return this.atualizar(this.id);
     }
