@@ -1,0 +1,12 @@
+{
+    "compilerOptions": {
+      "target": "ESNext",
+      "module": "ESNext",
+      "moduleResolution": "node",
+      "esModuleInterop": true,         // Resolve o aviso (WARN) do console
+      "allowJs": true,                 // Permite que o TS importe arquivos .js
+      "noImplicitAny": false,          // Relaxa a regra do erro TS7016
+      "types": ["jest", "node"]        // Resolve o erro do describe, it, expect
+    },
+    "include": ["src/**/*"]
+  }

@@ -1,3 +1,4 @@
+// eslint-disable-next-line import/no-unresolved
 import Editora from '../models/editora.js';
 
 class EditorasController {
@@ -25,6 +26,10 @@ class EditorasController {
     const editora = new Editora(body);
     try {
       const resposta = await editora.salvar(editora);
+      if(resposta.json == ""){
+        throw console.error();
+        
+      }
       return res.status(201).json({ message: 'editora criada', content: resposta });
     } catch (err) {
       return res.status(500).json(err.message);
